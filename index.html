@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz 4 meses, mi amor</title>
+
+  <!-- Bootstrap (para layout responsivo) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Estrellitas (fondo) -->
+  <div id="stars"></div>
+
+  <!-- Flores animadas alrededor -->
+  <div class="flower-border">
+    <img src="img/flower.png" class="flower f1" alt="flor">
+    <img src="img/flower.png" class="flower f2" alt="flor">
+    <img src="img/flower.png" class="flower f3" alt="flor">
+    <img src="img/flower.png" class="flower f4" alt="flor">
+    <img src="img/flower.png" class="flower f5" alt="flor">
+    <img src="img/flower.png" class="flower f6" alt="flor">
+  </div>
+
+  <!-- Reproductor (no autoplay for browsers; lo iniciamos al entrar) -->
+  <audio id="bg-music" loop>
+    <source src="musica/un_verano_en_mallorca.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- LOGIN -->
+  <section id="login" class="login-section d-flex align-items-center justify-content-center">
+    <div class="login-box shadow-lg">
+      <h2 class="titulo-login">Bienvenida, mi amor</h2>
+
+      <input id="usuario" class="form-control input-romantico" type="text" placeholder="Usuario">
+      <div class="password-wrapper">
+        <input id="pass" class="form-control input-romantico" type="password" placeholder="Contraseña">
+        <span id="togglePass" class="toggle-eye" title="mostrar/ocultar contraseña">👁️</span>
+      </div>
+
+      <p id="error" class="text-danger mt-2"></p>
+
+      <div class="d-flex justify-content-center">
+        <button id="btnEntrar" class="btn btn-love mt-3" onclick="entrar()">Entrar</button>
+      </div>
+      <p class="small mt-2 text-muted">Haz clic en Entrar para iniciar la sorpresa ❤️</p>
+    </div>
+  </section>
+
+  <!-- PAGINA PRINCIPAL (oculta hasta hacer login) -->
+  <main id="main" class="hidden container text-center py-5">
+    <h1 class="titulo-pagina">Feliz 4 meses, mi amor</h1>
+    <p class="mensaje-principal mx-auto">Gracias por estar conmigo, por tu cariño, por tu sonrisa y por cada pequeño detalle. Te amo más de lo que las palabras alcanzan. Se que no soy el mejor novio, pero me esfuerzo por serlo, te amo cada dia mas y nunca pienses mal de mi, no me impota nadie mas que tu por eso, soy intenso y te amo con el alma. </p>
+
+    <!-- Galería -->
+    <div class="row justify-content-center mt-4 g-4">
+      <div class="col-sm-6 col-md-4">
+        <div class="card foto-card shadow-lg">
+          <img src="img/foto1.jpeg" class="img-fluid rounded" alt="foto 1">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <div class="card foto-card shadow-lg">
+          <img src="img/foto2.jpeg" class="img-fluid rounded" alt="foto 2">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <div class="card foto-card shadow-lg">
+          <img src="img/foto3.jpeg" class="img-fluid rounded" alt="foto 3">
+        </div>
+      </div>
+    </div>
+
+    <!-- Carta desplegable -->
+    <div class="carta-area mt-5">
+      <div class="carta-container">
+        <div class="carta" id="carta">
+          <div class="frente">💌 Haz clic para abrir tu cartita</div>
+          <div class="contenido">
+            <h2>Para mi niña hermosa</h2>
+            <p>Eres lo más lindo que me ha pasado. Tus ojitos, tu sonrisa y tu forma de ser hacen que todo tenga sentido. Gracias por estos 4 meses; quiero millones más a tu lado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pregunta romántica -->
+    <div class="pregunta mt-5">
+      <h3 class="pregunta-texto">¿Quieres seguir a mi lado, mi amor?</h3>
+      <div class="d-flex justify-content-center mt-3">
+        <button class="btn btn-si me-3" onclick="aceptar()">Sí ❤️</button>
+        <button class="btn btn-no" onclick="rechazar()">No 💔</button>
+      </div>
+      <p id="msg" class="respuesta mt-3"></p>
+    </div>
+  </main>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

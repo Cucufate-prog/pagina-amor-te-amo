@@ -1,0 +1,163 @@
+/* ===== Estilos generales y fuentes ===== */
+:root{
+  --accent: #ff6bb0;
+  --accent-soft: #ffb3c8;
+  --glass: rgba(255,255,255,0.08);
+  --card-bg: rgba(255,255,255,0.06);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(180deg,#061022 0%, #0e1a2b 60%, #122033 100%);
+  color: #fff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== Estrellitas de fondo (imagen en CSS) ===== */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.9), transparent 10%),
+                    radial-gradient(1.5px 1.5px at 120px 80px, rgba(255,255,255,0.8), transparent 10%),
+                    radial-gradient(1.2px 1.2px at 200px 180px, rgba(255,255,255,0.7), transparent 10%),
+                    radial-gradient(1px 1px at 420px 80px, rgba(255,255,255,0.6), transparent 10%),
+                    radial-gradient(0.9px 0.9px at 700px 300px, rgba(255,255,255,0.5), transparent 10%);
+  opacity:0.55;
+  background-size: 1000px 1000px;
+  animation: starsMove 40s linear infinite;
+}
+@keyframes starsMove{
+  from{ background-position: 0 0;}
+  to{ background-position: 2000px 2000px;}
+}
+
+/* ===== Flores borde ===== */
+.flower-border{ position:fixed; inset:0; z-index:3; pointer-events:none; }
+.flower{ position:absolute; width:56px; opacity:0.95; transform-origin:center center; animation:sway 4s ease-in-out infinite; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
+.f1{ top:12px; left:18px; animation-delay:0s; }
+.f2{ top:48px; right:38px; animation-delay:0.5s; }
+.f3{ bottom:20px; left:52px; animation-delay:1s; }
+.f4{ bottom:32px; right:60px; animation-delay:1.4s; }
+.f5{ top:220px; left:0; animation-delay:2s; }
+.f6{ bottom:150px; right:0; animation-delay:2.4s; }
+@keyframes sway{ 0%{ transform: rotate(-3deg) translateY(0);} 50%{ transform: rotate(4deg) translateY(-8px);} 100%{ transform: rotate(-3deg) translateY(0);} }
+
+/* ===== LOGIN ===== */
+.login-section{ min-height:100vh; z-index:5; }
+.login-box{
+  width: 380px;
+  max-width:94%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+  border-radius:18px;
+  padding:26px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  text-align:center;
+}
+.titulo-login{
+  font-family: 'Playfair Display', serif;
+  font-size:26px;
+  color:#fff;
+  margin-bottom:12px;
+}
+.input-romantico{
+  border-radius:12px;
+  border:none;
+  padding:12px 14px;
+  margin-top:12px;
+  background: rgba(255,255,255,0.92);
+  color:#111;
+}
+.password-wrapper{ position:relative; display:flex; justify-content:center; align-items:center; }
+.toggle-eye{ position:absolute; right:20px; top:52px; cursor:pointer; user-select:none; }
+
+/* Botón */
+.btn-love{
+  background: linear-gradient(90deg,var(--accent), #ff457f);
+  color:#fff;
+  border-radius:16px;
+  padding:10px 26px;
+  font-weight:600;
+  border:none;
+  box-shadow: 0 6px 18px rgba(255,107,176,0.15), inset 0 -2px 6px rgba(0,0,0,0.08);
+}
+
+/* ===== MAIN CONTENT ===== */
+.hidden{ display:none; }
+.main-content{ padding-top:40px; }
+.titulo-pagina{
+  font-family:'Playfair Display', serif;
+  font-size:40px;
+  margin-bottom:8px;
+  color:#fbe3ee;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+.mensaje-principal{
+  width:85%;
+  max-width:900px;
+  margin: 0 auto 36px;
+  color: #e8e8ef;
+  font-size:18px;
+  line-height:1.6;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Galería fotos */
+.foto-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius:18px;
+  padding:10px;
+}
+
+/* Carta desplegable */
+.carta-area{ display:flex; justify-content:center; margin-top:18px; }
+.carta-container{ perspective:1200px; }
+.carta{
+  width:320px;
+  height:220px;
+  border-radius:16px;
+  background:#fff;
+  color:#222;
+  transform-style:preserve-3d;
+  transition: transform 0.9s cubic-bezier(.2,.9,.3,1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  cursor:pointer;
+}
+.carta.abierta{ transform: rotateX(180deg); }
+.carta .frente, .carta .contenido{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; padding:20px;
+}
+.carta .frente{
+  background: linear-gradient(180deg, var(--accent), #ff7aa6);
+  color:white; display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.carta .contenido{
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg,#fff6fb 0%, #fff9fb 100%);
+  color:#333;
+}
+.carta .contenido h2{ color: #ff4f8f; margin-bottom:8px; }
+
+/* Botones Si/No */
+.btn-si, .btn-no{
+  border-radius:18px; padding:10px 22px; font-size:18px; border:none; font-weight:600;
+}
+.btn-si{ background: linear-gradient(90deg,#ff6bb0,#ff4f8f); color:white; margin-right:12px; box-shadow: 0 8px 20px rgba(255,107,176,0.12);}
+.btn-no{ background: rgba(255,179,200,0.15); color:#fff; box-shadow: 0 6px 16px rgba(0,0,0,0.25);}
+
+/* Mensaje respuesta */
+.respuesta{ color:#ffd6e2; font-size:16px; }
+
+/* Corazones flotando */
+.heart{ position:fixed; bottom:0; color: #ff6bb0; font-size:22px; z-index:6; animation: floatUp 4s linear; }
+@keyframes floatUp{ 0%{ transform:translateY(0); opacity:1 } 100%{ transform:translateY(-480px); opacity:0 } }
+
+/* Responsivo - huecos */
+@media (max-width:768px){
+  .titulo-pagina{ font-size:28px; }
+  .carta{ width:280px; height:200px; }
+}
